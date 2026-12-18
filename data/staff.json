@@ -32,6 +32,39 @@
         "Tretmani",
         "Masaža vlasišta"
       ]
+    },
+    {
+      "name": "Nika",
+      "role": "Frizerka",
+      "img": "img/tim-4.webp",
+      "bio": "Šišanje, feniranje i svečane frizure. Za svaku priliku dogovara frizuru koja ti stoji i koju možeš sama održavati.",
+      "tags": [
+        "Šišanje",
+        "Feniranje",
+        "Svečane frizure"
+      ]
+    },
+    {
+      "name": "Ivana",
+      "role": "Frizerka, kolorist",
+      "img": "img/tim-5.webp",
+      "bio": "Balayage, pramenovi i njega obojane kose. Prije bojanja objasni korake i okvirnu cijenu.",
+      "tags": [
+        "Balayage",
+        "Pramenovi",
+        "Njega boje"
+      ]
+    },
+    {
+      "name": "Sara",
+      "role": "Pomoćna frizerka",
+      "img": "img/tim-6.webp",
+      "bio": "Pranje, tretmani njege i priprema gostiju. Prva te dočeka i pripremi za frizerku.",
+      "tags": [
+        "Pranje",
+        "Tretmani",
+        "Njega kose"
+      ]
     }
   ]
 }

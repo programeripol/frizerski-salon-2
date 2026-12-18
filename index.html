@@ -232,6 +232,21 @@ body{overscroll-behavior-y:none}
    "@type": "Person",
    "name": "Mara",
    "jobTitle": "Pomoćna frizerka"
+  },
+  {
+   "@type": "Person",
+   "name": "Nika",
+   "jobTitle": "Frizerka"
+  },
+  {
+   "@type": "Person",
+   "name": "Ivana",
+   "jobTitle": "Frizerka, kolorist"
+  },
+  {
+   "@type": "Person",
+   "name": "Sara",
+   "jobTitle": "Pomoćna frizerka"
   }
  ],
  "sameAs": [
@@ -1137,7 +1152,7 @@ img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
         </div>
         <div class="stats rv" data-d="2">
           <div><b data-e="info.0.stat1_n">1</b><span data-e="info.0.stat1_l">Adresa za sve usluge</span></div>
-          <div><b data-e="info.0.stat2_n">3</b><span data-e="info.0.stat2_l">Frizerke u timu</span></div>
+          <div><b data-e="info.0.stat2_n">6</b><span data-e="info.0.stat2_l">Frizerke u timu</span></div>
           <div><b data-e="info.0.stat3_n">6</b><span data-e="info.0.stat3_l">Dana u tjednu</span></div>
         </div>
       </div>
@@ -1236,7 +1251,7 @@ img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
     <div class="sec-head split">
       <div>
         <p class="num rv" data-e="info.0.sec_t">Tim</p>
-        <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.team_h1">Tri ruke,</span><br><span data-e="info.0.team_h2">jedan studio.</span></h2>
+        <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.team_h1">Šest žena,</span><br><span data-e="info.0.team_h2">jedan studio.</span></h2>
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.team_p">Ako imate svoju frizerku, odaberite je pri rezervaciji. Ako nemate, naručit ćemo vas kod prve slobodne. Pomoćna frizerka pomaže pri pranju kose i tretmanima.</p>
     </div>
@@ -1344,6 +1359,15 @@ img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
   </button>
   <button type="button" class="opt" data-id="mara" aria-pressed="false">
     <span class="lbl"><span class="t">Mara</span><span class="m" style="font-size: 16px;">Pomoćna frizerka</span></span>
+  </button>
+  <button type="button" class="opt" data-id="nika" aria-pressed="false">
+    <span class="lbl"><span class="t">Nika</span><span class="m" style="font-size: 16px;">Frizerka</span></span>
+  </button>
+  <button type="button" class="opt" data-id="ivana" aria-pressed="false">
+    <span class="lbl"><span class="t">Ivana</span><span class="m" style="font-size: 16px;">Frizerka, kolorist</span></span>
+  </button>
+  <button type="button" class="opt" data-id="sara" aria-pressed="false">
+    <span class="lbl"><span class="t">Sara</span><span class="m" style="font-size: 16px;">Pomoćna frizerka</span></span>
   </button></div>
       </div>
 
@@ -1599,7 +1623,16 @@ let STAFF = [
    tags:["Šišanje", "Feniranje", "Muško šišanje"]},
   {id:'mara', name:"Mara", role:"Pomoćna frizerka", img:null,
    bio:"Pomaže pri pranju kose, tretmanima i masaži vlasišta te priprema goste za frizerku.",
-   tags:["Pranje", "Tretmani", "Masaža vlasišta"]}
+   tags:["Pranje", "Tretmani", "Masaža vlasišta"]},
+  {id:'nika', name:"Nika", role:"Frizerka", img:null,
+   bio:"Šišanje, feniranje i svečane frizure. Za svaku priliku dogovara frizuru koja ti stoji i koju možeš sama održavati.",
+   tags:["Šišanje", "Feniranje", "Svečane frizure"]},
+  {id:'ivana', name:"Ivana", role:"Frizerka, kolorist", img:null,
+   bio:"Balayage, pramenovi i njega obojane kose. Prije bojanja objasni korake i okvirnu cijenu.",
+   tags:["Balayage", "Pramenovi", "Njega boje"]},
+  {id:'sara', name:"Sara", role:"Pomoćna frizerka", img:null,
+   bio:"Pranje, tretmani njege i priprema gostiju. Prva te dočeka i pripremi za frizerku.",
+   tags:["Pranje", "Tretmani", "Njega kose"]}
 ];
 const DIM={"img/hero.webp": [1600, 1066], "img/interijer.webp": [900, 600], "img/tim.webp": [900, 500], "img/ana-marija.webp": [640, 800], "img/ivana.webp": [640, 800], "img/petra.webp": [640, 800], "img/marta.webp": [640, 800], "img/rad-1.webp": [600, 600], "img/rad-2.webp": [600, 600], "img/rad-3.webp": [600, 600], "img/rad-4.webp": [600, 600], "img/rad-5.webp": [600, 600], "img/rad-6.webp": [600, 600]};
 const wh=p=>DIM[p]?`width="${DIM[p][0]}" height="${DIM[p][1]}"`:"";
