@@ -1064,7 +1064,7 @@ img[src^="data:image/gif"]{display:none}
 img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
 .sa-for-i:hover .sa-ring{background:var(--ink);color:var(--cream)}
 </style>
-</head>
+<style id="kz-rev-css">#recenzije{background:var(--ink)!important;color:var(--cream)}#recenzije .num{text-align:center;color:var(--gold-lt)!important}#recenzije .tst-side{display:none}#recenzije .tst{display:block!important;grid-template-columns:1fr!important}#recenzije .tst-main{max-width:980px;margin-inline:auto}.rev-head{text-align:center;margin:18px auto 0;display:grid;justify-items:center;gap:18px}.rev-head h2{margin:0;font-family:var(--ff-d);font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.1;color:var(--cream)}.rev-head h2 em{font-style:italic;font-weight:500}.rev-line{width:70px;height:1px;background:var(--gold-lt)}.rev-sc{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(250,246,239,.8)}.rev-sc b{color:var(--gold-lt);letter-spacing:.2em;font-weight:400;font-size:16px}#recenzije .tst{margin-top:clamp(34px,5vw,60px)!important}#recenzije .tst-i blockquote{font-style:italic;font-size:clamp(20px,2.7vw,30px);line-height:1.5;max-width:34ch;font-weight:400;color:var(--cream)}.tst-t{display:block;margin:0 0 22px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt)}.tst-st{display:block;margin-top:26px;color:var(--gold-lt);letter-spacing:.3em;font-size:15px}#recenzije .tst-i cite{margin-top:10px;color:rgba(250,246,239,.6)}#recenzije .tst-arrow{color:rgba(250,246,239,.6)}#recenzije .tst-arrow:hover{color:var(--gold-lt)}#recenzije .tst-count{display:flex;gap:10px;justify-content:center;margin-top:8px}#recenzije .tst-count i{width:9px;height:9px;border-radius:50%;background:rgba(250,246,239,.3);display:block;transition:.3s}#recenzije .tst-count i.on{width:30px;border-radius:6px;background:var(--gold-lt)}</style></head>
 <body>
 
 <a href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=999;this.style.background='#fff';this.style.padding='10px'">Preskoči na sadržaj</a>
@@ -1440,6 +1440,7 @@ img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
 <section class="sec" id="recenzije">
   <div class="wrap">
     <p class="num rv" data-e="info.0.sec_rec">Recenzije</p>
+    <div class="rev-head"><h2>Što kažu naše <em>klijentice</em></h2><span class="rev-line"></span><div class="rev-sc"><b>★★★★★</b><span>Primjeri recenzija</span></div></div>
     <div class="tst rv" data-d="1" style="margin-top:34px">
       <div class="tst-side">
         
@@ -1766,9 +1767,10 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* ---------- TESTIMONIALS ---------- */
 let ti=0;
 const track=document.getElementById('tstTrack');
-track.innerHTML=TESTIMONIALS.map((t,i)=>`<div class="tst-i"><blockquote>“<span data-e="testimonials.${i}.q">${t.q}</span>”</blockquote><cite data-e="testimonials.${i}.a">${t.a}</cite></div>`).join('');
+const TT=['5 godina pretrage — završeno','Frizura bolja od fotke','Bez čekanja i bez žurbe','Termin u kalendaru za dvije minute','Cijela obitelj na jednom mjestu'];
+track.innerHTML=TESTIMONIALS.map((t,i)=>`<div class="tst-i"><span class="tst-t">${t.t||TT[i]||''}</span><blockquote>“<span data-e="testimonials.${i}.q">${t.q}</span>”</blockquote><span class="tst-st">★★★★★</span><cite data-e="testimonials.${i}.a">${t.a}</cite></div>`).join('');
 const setT=n=>{ti=(n+TESTIMONIALS.length)%TESTIMONIALS.length;track.style.transform=`translateX(-${ti*100}%)`;
-  document.getElementById('tCount').textContent=`${String(ti+1).padStart(2,'0')} / ${String(TESTIMONIALS.length).padStart(2,'0')}`};
+  document.getElementById('tCount').innerHTML=TESTIMONIALS.map((_,k)=>`<i class="${k===ti?'on':''}"></i>`).join('')};
 document.getElementById('tPrev').onclick=()=>setT(ti-1);
 document.getElementById('tNext').onclick=()=>setT(ti+1);
 setT(0);
