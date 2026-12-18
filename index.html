@@ -2052,8 +2052,8 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 </script>
 <script>document.getElementById('ptabs')&&document.getElementById('ptabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;setTimeout(function(){var s=document.querySelector('#ptabs .tab[aria-selected="true"]')||t;try{s.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}},60)});</script>
 <!-- zelim-start --><style>
-.zl-btn{position:fixed;left:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:90;border:0;cursor:pointer;background:#1f1b17;color:#fff;font:600 13px/1 Inter,Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:15px 20px;border-radius:100px;box-shadow:0 8px 24px rgba(0,0,0,.28);min-height:48px}
-.zl-btn:hover{background:#7A6F96}
+.zl-btn{position:fixed;left:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:90;border:0;cursor:pointer;background:#FFD048;color:#171412;font:800 14px/1 Inter,Jost,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:16px 22px;border-radius:100px;border:2px solid #171412;box-shadow:3px 4px 0 #171412;min-height:52px}
+.zl-btn:hover{background:#ffe08a}
 @media(min-width:1000px){.zl-btn{bottom:22px;left:22px}}
 .zl-ov{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.62);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .zl-ov.on{display:flex}
@@ -2072,7 +2072,7 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 <div class="zl-ov" id="zlOv" role="dialog" aria-modal="true" aria-labelledby="zlT"><div class="zl-box">
 <button type="button" class="zl-x" id="zlX" aria-label="Zatvori">&times;</button>
 <h3 id="zlT">Želim ovaj web</h3>
-<p>Ostavite kontakt i javit ćemo vam se. Web se slaže s vašim podacima, fotografijama i cijenama.</p>
+<p>Ostavite kontakt i javit ćemo vam se. Složimo sličan web s vašim fotografijama i informacijama, sve dogovorimo i web imate vrlo brzo, često već u jednom danu.</p>
 <form id="zlF" novalidate>
 <label for="zlN">Naziv vašeg salona</label><input id="zlN" name="salon" autocomplete="organization" required>
 <label for="zlK">Telefon ili e-mail</label><input id="zlK" name="kontakt" autocomplete="tel" required>
@@ -2086,7 +2086,7 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 (function(){var ov=document.getElementById('zlOv'),f=document.getElementById('zlF'),m=document.getElementById('zlM'),s=document.getElementById('zlS');
 function open(){ov.classList.add('on');setTimeout(function(){document.getElementById('zlN').focus()},50)}
 function close(){ov.classList.remove('on')}
-document.getElementById('zlBtn').onclick=open;document.getElementById('zlX').onclick=close;
+document.getElementById('zlBtn').onclick=open;if(/[?&]zelim/.test(location.search))setTimeout(open,600);document.getElementById('zlX').onclick=close;
 ov.addEventListener('click',function(e){if(e.target===ov)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 f.addEventListener('submit',function(e){e.preventDefault();m.className='zl-msg';m.textContent='';
