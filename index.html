@@ -997,6 +997,15 @@ img[src^="data:image/gif"]{display:none}
 .sa-hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 20%,rgba(242,221,217,.55),rgba(242,221,217,0) 70%)}
 .sa-A{position:absolute;right:-4vw;top:50%;transform:translateY(-54%);font-family:var(--ff-d);font-style:italic;font-weight:300;font-size:clamp(420px,70vw,980px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55);pointer-events:none;user-select:none;z-index:1}
 .sa-line{display:none}
+.hero{background:#6B7086}
+.sa-A{display:none!important}
+.sa-hero-bg{background:#6B7086}
+.sa-hero-bg img{opacity:1!important;transform:none!important;object-fit:cover;object-position:50% 20%;top:0!important;height:100%!important}
+.sa-hero-bg::after{background:linear-gradient(180deg,rgba(107,112,134,0) 30%,rgba(107,112,134,.78) 72%,rgba(107,112,134,.96) 100%)}
+.hero p,.hero .sub,.hero-sub,.hero-meta,.hero-meta *{color:#fff!important}
+.hero-meta{border-color:rgba(255,255,255,.35)!important}
+@media(min-width:760px){.hero h1{font-size:clamp(48px,6.2vw,92px)!important}.hero h1 br{display:none}.hero h1 em{margin-left:.22em;margin-top:0!important}}
+@media(max-width:759px){.sa-hero-bg{bottom:auto!important;height:62svh!important}.sa-hero-bg::after{background:linear-gradient(180deg,rgba(107,112,134,0) 55%,#6B7086 100%)}}
 .hero h1,.hero h1 *{color:#fff}
 .hero h1{font-weight:300;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(43,42,46,.18);position:relative;z-index:2}
 .hero h1 em{font-weight:400;font-size:1.2em;line-height:1;display:inline-block;margin-top:.12em;color:#fff}
@@ -1079,7 +1088,7 @@ img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg sa-hero-bg"><img data-eimg="info.0.hero_img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Studio 55, Zagreb" width="1600" height="1066"><span class="sa-A" aria-hidden="true">5</span><i class="sa-line" aria-hidden="true"></i></div>
+  <div class="hero-bg sa-hero-bg"><img data-eimg="info.0.hero_img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Tim salona Studio 55, Zagreb" width="1600" height="1200"><span class="sa-A" aria-hidden="true">5</span><i class="sa-line" aria-hidden="true"></i></div>
   <div class="hero-in">
     <h1><span data-e="info.0.hero_h1a">Studio</span><br><em data-e="info.0.hero_h1b">55.</em></h1>
     <p class="hero-sub" data-e="info.0.hero_sub">Šišanje, bojanje i njega kose za žene, muškarce i djecu. U Zagrebu.</p>
@@ -1127,7 +1136,7 @@ img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
         <div class="stats rv" data-d="2">
           <div><b data-e="info.0.stat1_n">1</b><span data-e="info.0.stat1_l">Adresa za sve usluge</span></div>
           <div><b data-e="info.0.stat2_n">3</b><span data-e="info.0.stat2_l">Frizerke u timu</span></div>
-          <div><b data-e="info.0.stat3_n">Ž M D</b><span data-e="info.0.stat3_l">Žene, muškarci, djeca</span></div>
+          <div><b data-e="info.0.stat3_n">6</b><span data-e="info.0.stat3_l">Dana u tjednu</span></div>
         </div>
       </div>
     </div>
@@ -1137,7 +1146,7 @@ img[src*="img/ic/"]{filter:grayscale(1) contrast(.7) brightness(.55)}
 <!-- WAVE -->
 <div class="sa-wave" aria-hidden="true">
   <svg viewBox="0 0 1440 150" preserveAspectRatio="none" width="100%" height="150">
-    <path id="saw" d="M-60 78 C 180 6, 420 150, 720 78 S 1260 6, 1500 78" fill="none" stroke="#F2DDD9" stroke-width="58"/>
+    <path id="saw" d="M-60 75 C 180 38, 420 112, 720 75 S 1260 38, 1500 75" fill="none" stroke="#F2DDD9" stroke-width="58"/>
     <text font-family="Jost,sans-serif" font-size="19" letter-spacing="5" fill="#2B2A2E"><textPath href="#saw" startOffset="0">STUDIO 55 &#183; ZAGREB &#183; ŠIŠANJE &#183; BOJANJE &#183; NJEGA KOSE &#183; STUDIO 55 &#183; ZAGREB &#183; ŠIŠANJE &#183; BOJANJE &#183; NJEGA KOSE &#183;<animate attributeName="startOffset" from="0" to="-760" dur="40s" repeatCount="indefinite"/></textPath></text>
   </svg>
 </div>
@@ -2051,51 +2060,5 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 })();
 </script>
 <script>document.getElementById('ptabs')&&document.getElementById('ptabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;setTimeout(function(){var s=document.querySelector('#ptabs .tab[aria-selected="true"]')||t;try{s.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}},60)});</script>
-<!-- zelim-start --><style>
-.zl-btn{position:fixed;left:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:90;border:0;cursor:pointer;background:#FFD048;color:#171412;font:800 14px/1 Inter,Jost,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:16px 22px;border-radius:100px;border:2px solid #171412;box-shadow:3px 4px 0 #171412;min-height:52px}
-.zl-btn:hover{background:#ffe08a}
-@media(min-width:1000px){.zl-btn{bottom:22px;left:22px}}
-.zl-ov{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.62);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.zl-ov.on{display:flex}
-.zl-box{background:#fff;color:#1f1b17;width:100%;max-width:420px;border-radius:18px;padding:26px 22px 22px;position:relative;font:400 16px/1.45 Inter,Jost,system-ui,sans-serif;max-height:94vh;overflow-y:auto}
-.zl-box h3{margin:0 0 6px;font:600 26px/1.15 'Cormorant Garamond',Georgia,serif}
-.zl-box p{margin:0 0 14px;color:#555}
-.zl-box label{display:block;font-size:13px;margin:10px 0 4px;color:#333}
-.zl-box input,.zl-box textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #cfc8bf;border-radius:10px;background:#fff;color:#1f1b17}
-.zl-box textarea{min-height:76px;resize:vertical}
-.zl-go{margin-top:16px;width:100%;border:0;cursor:pointer;background:#1f1b17;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:16px;border-radius:12px;min-height:48px}
-.zl-go:hover{background:#7A6F96}.zl-go[disabled]{opacity:.6}
-.zl-x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:#555}
-.zl-msg{margin-top:12px;font-size:14px}.zl-msg.err{color:#a3261d}
-.zl-small{font-size:12px;color:#777;margin-top:10px}
-</style><button type="button" class="zl-btn" id="zlBtn">Želim ovaj web</button>
-<div class="zl-ov" id="zlOv" role="dialog" aria-modal="true" aria-labelledby="zlT"><div class="zl-box">
-<button type="button" class="zl-x" id="zlX" aria-label="Zatvori">&times;</button>
-<h3 id="zlT">Želim ovaj web</h3>
-<p>Ostavite kontakt i javit ćemo vam se. Složimo sličan web s vašim fotografijama i informacijama, sve dogovorimo i web imate vrlo brzo, često već u jednom danu.</p>
-<form id="zlF" novalidate>
-<label for="zlN">Naziv vašeg salona</label><input id="zlN" name="salon" autocomplete="organization" required>
-<label for="zlK">Telefon ili e-mail</label><input id="zlK" name="kontakt" autocomplete="tel" required>
-<label for="zlI">Vaše ime (nije obavezno)</label><input id="zlI" name="ime" autocomplete="name">
-<label for="zlP">Poruka (nije obavezno)</label><textarea id="zlP" name="poruka"></textarea>
-<button class="zl-go" id="zlS" type="submit">Pošalji</button>
-<div class="zl-msg" id="zlM" role="status"></div>
-<div class="zl-small">Slanjem pristajete da vas Kužiš kontaktira povodom ovog upita.</div>
-</form></div></div>
-<script>
-(function(){var ov=document.getElementById('zlOv'),f=document.getElementById('zlF'),m=document.getElementById('zlM'),s=document.getElementById('zlS');
-function open(){ov.classList.add('on');setTimeout(function(){document.getElementById('zlN').focus()},50)}
-function close(){ov.classList.remove('on')}
-document.getElementById('zlBtn').onclick=open;if(/[?&]zelim/.test(location.search))setTimeout(open,600);document.getElementById('zlX').onclick=close;
-ov.addEventListener('click',function(e){if(e.target===ov)close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-f.addEventListener('submit',function(e){e.preventDefault();m.className='zl-msg';m.textContent='';
-var d=new FormData(f),salon=(d.get('salon')||'').trim(),k=(d.get('kontakt')||'').trim();
-if(!salon||!k){m.className='zl-msg err';m.textContent='Upišite naziv salona i telefon ili e-mail.';return}
-s.disabled=true;s.textContent='Šaljem...';
-fetch('https://formsubmit.co/ajax/info@kuzis.hr',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'ŽELIM WEB (Studio 55, primjer 2): '+salon,_template:'table',_captcha:'false',primjer:'Studio 55, primjer 2',salon:salon,kontakt:k,ime:d.get('ime')||'',poruka:d.get('poruka')||''})})
-.then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false')throw 1;f.reset();m.textContent='Hvala, javit ćemo vam se uskoro.';s.textContent='Poslano'})})
-.catch(function(){m.className='zl-msg err';m.textContent='Slanje nije uspjelo. Javite se na info@kuzis.hr.';s.disabled=false;s.textContent='Pošalji'});
-});})();
-</script><!-- zelim-end --></body>
+</body>
 </html>
