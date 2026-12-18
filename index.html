@@ -2051,5 +2051,51 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 })();
 </script>
 <script>document.getElementById('ptabs')&&document.getElementById('ptabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;setTimeout(function(){var s=document.querySelector('#ptabs .tab[aria-selected="true"]')||t;try{s.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}},60)});</script>
-</body>
+<!-- zelim-start --><style>
+.zl-btn{position:fixed;left:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:90;border:0;cursor:pointer;background:#1f1b17;color:#fff;font:600 13px/1 Inter,Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:15px 20px;border-radius:100px;box-shadow:0 8px 24px rgba(0,0,0,.28);min-height:48px}
+.zl-btn:hover{background:#7A6F96}
+@media(min-width:1000px){.zl-btn{bottom:22px;left:22px}}
+.zl-ov{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.62);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.zl-ov.on{display:flex}
+.zl-box{background:#fff;color:#1f1b17;width:100%;max-width:420px;border-radius:18px;padding:26px 22px 22px;position:relative;font:400 16px/1.45 Inter,Jost,system-ui,sans-serif;max-height:94vh;overflow-y:auto}
+.zl-box h3{margin:0 0 6px;font:600 26px/1.15 'Cormorant Garamond',Georgia,serif}
+.zl-box p{margin:0 0 14px;color:#555}
+.zl-box label{display:block;font-size:13px;margin:10px 0 4px;color:#333}
+.zl-box input,.zl-box textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #cfc8bf;border-radius:10px;background:#fff;color:#1f1b17}
+.zl-box textarea{min-height:76px;resize:vertical}
+.zl-go{margin-top:16px;width:100%;border:0;cursor:pointer;background:#1f1b17;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:16px;border-radius:12px;min-height:48px}
+.zl-go:hover{background:#7A6F96}.zl-go[disabled]{opacity:.6}
+.zl-x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:#555}
+.zl-msg{margin-top:12px;font-size:14px}.zl-msg.err{color:#a3261d}
+.zl-small{font-size:12px;color:#777;margin-top:10px}
+</style><button type="button" class="zl-btn" id="zlBtn">Želim ovaj web</button>
+<div class="zl-ov" id="zlOv" role="dialog" aria-modal="true" aria-labelledby="zlT"><div class="zl-box">
+<button type="button" class="zl-x" id="zlX" aria-label="Zatvori">&times;</button>
+<h3 id="zlT">Želim ovaj web</h3>
+<p>Ostavite kontakt i javit ćemo vam se. Web se slaže s vašim podacima, fotografijama i cijenama.</p>
+<form id="zlF" novalidate>
+<label for="zlN">Naziv vašeg salona</label><input id="zlN" name="salon" autocomplete="organization" required>
+<label for="zlK">Telefon ili e-mail</label><input id="zlK" name="kontakt" autocomplete="tel" required>
+<label for="zlI">Vaše ime (nije obavezno)</label><input id="zlI" name="ime" autocomplete="name">
+<label for="zlP">Poruka (nije obavezno)</label><textarea id="zlP" name="poruka"></textarea>
+<button class="zl-go" id="zlS" type="submit">Pošalji</button>
+<div class="zl-msg" id="zlM" role="status"></div>
+<div class="zl-small">Slanjem pristajete da vas Kužiš kontaktira povodom ovog upita.</div>
+</form></div></div>
+<script>
+(function(){var ov=document.getElementById('zlOv'),f=document.getElementById('zlF'),m=document.getElementById('zlM'),s=document.getElementById('zlS');
+function open(){ov.classList.add('on');setTimeout(function(){document.getElementById('zlN').focus()},50)}
+function close(){ov.classList.remove('on')}
+document.getElementById('zlBtn').onclick=open;document.getElementById('zlX').onclick=close;
+ov.addEventListener('click',function(e){if(e.target===ov)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+f.addEventListener('submit',function(e){e.preventDefault();m.className='zl-msg';m.textContent='';
+var d=new FormData(f),salon=(d.get('salon')||'').trim(),k=(d.get('kontakt')||'').trim();
+if(!salon||!k){m.className='zl-msg err';m.textContent='Upišite naziv salona i telefon ili e-mail.';return}
+s.disabled=true;s.textContent='Šaljem...';
+fetch('https://formsubmit.co/ajax/info@kuzis.hr',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'ŽELIM WEB (Studio 55, primjer 2): '+salon,_template:'table',_captcha:'false',primjer:'Studio 55, primjer 2',salon:salon,kontakt:k,ime:d.get('ime')||'',poruka:d.get('poruka')||''})})
+.then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false')throw 1;f.reset();m.textContent='Hvala, javit ćemo vam se uskoro.';s.textContent='Poslano'})})
+.catch(function(){m.className='zl-msg err';m.textContent='Slanje nije uspjelo. Javite se na info@kuzis.hr.';s.disabled=false;s.textContent='Pošalji'});
+});})();
+</script><!-- zelim-end --></body>
 </html>
