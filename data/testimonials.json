@@ -1,15 +1,23 @@
 {
   "items": [
     {
-      "q": "Ovdje ide recenzija vašeg gosta. Uredite je u editoru.",
+      "q": "Više od pet godina tražim frizerku koja će pogoditi baš onu nijansu kose. Ovdje sam je konačno našla.",
       "a": "Primjer recenzije"
     },
     {
-      "q": "Ovdje ide još jedna recenzija. Pravi tekstovi dolaze od vaših gostiju.",
+      "q": "Došla sam s fotkom s Instagrama i otišla s frizurom koja izgleda još bolje. Savjetovanje prije bojanja je pravi luksuz.",
       "a": "Primjer recenzije"
     },
     {
-      "q": "Treća recenzija: zamijenite je pravom.",
+      "q": "Termin počinje na vrijeme i nitko ne žuri. Prije šišanja su me pitale što točno želim, pa sam prvi put otišla bez ijednog popravka.",
+      "a": "Primjer recenzije"
+    },
+    {
+      "q": "Rezervirala sam online za dvije minute, a termin se pojavio u kalendaru. Sve je bilo baš kako su obećale.",
+      "a": "Primjer recenzije"
+    },
+    {
+      "q": "Dolazimo cijela obitelj. Mama na bojanje, tata na šišanje, a klinci traže baš Tinu. Preporuka za svakoga u kvartu.",
       "a": "Primjer recenzije"
     }
   ]
