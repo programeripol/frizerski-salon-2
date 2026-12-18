@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "q": "Ovdje ide recenzija vašeg gosta. Uredite je u editoru.",
+      "a": "Primjer recenzije"
+    },
+    {
+      "q": "Ovdje ide još jedna recenzija. Pravi tekstovi dolaze od vaših gostiju.",
+      "a": "Primjer recenzije"
+    },
+    {
+      "q": "Treća recenzija: zamijenite je pravom.",
+      "a": "Primjer recenzije"
+    }
+  ]
+}

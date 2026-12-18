@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "name": "Ela",
+      "role": "Frizerka, kolorist",
+      "img": "img/tim-1.webp",
+      "bio": "Bojanje, toniranje i posvjetljivanje kose. Prije svakog bojanja dogovara ton i cijenu, pa nema iznenađenja.",
+      "tags": [
+        "Bojanje",
+        "Posvjetljivanje",
+        "Toniranje"
+      ]
+    },
+    {
+      "name": "Tina",
+      "role": "Frizerka",
+      "img": "img/tim-2.webp",
+      "bio": "Žensko i muško šišanje i feniranje. Radi frizure koje se lako održavaju i kod kuće.",
+      "tags": [
+        "Šišanje",
+        "Feniranje",
+        "Muško šišanje"
+      ]
+    },
+    {
+      "name": "Mara",
+      "role": "Pomoćna frizerka",
+      "img": "img/tim-3.webp",
+      "bio": "Pomaže pri pranju kose, tretmanima i masaži vlasišta te priprema goste za frizerku.",
+      "tags": [
+        "Pranje",
+        "Tretmani",
+        "Masaža vlasišta"
+      ]
+    }
+  ]
+}

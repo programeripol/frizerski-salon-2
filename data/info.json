@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "hours": "Pon-Pet 8-20, Sub 9-14",
+      "addr1": "Ulica primjera 2",
+      "addr2": "10000 Zagreb",
+      "phone": "01 000 0000",
+      "booking_mail": "info@kuzis.hr",
+      "hero_img": "",
+      "frame_img": "img/interijer.webp",
+      "ig_feed": "",
+      "svc0_t": "Šišanje i feniranje",
+      "svc1_t": "Bojanje i posvjetljivanje",
+      "svc2_t": "Njega i tretmani"
+    }
+  ]
+}
