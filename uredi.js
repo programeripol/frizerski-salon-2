@@ -1,6 +1,6 @@
 /* Uređivanje izravno na stranici. Učitava se samo uz ?uredi u adresi. */
 (function(){
-const REPO='programeripol/studio54',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/studio-a/';
+const REPO='programeripol/frizerski-salon-2',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
 const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json',info:'data/info.json',categories:'data/categories.json',hours:'data/hours.json'};
 let TOKEN='';try{TOKEN=localStorage.getItem('s54tok')||''}catch(e){}
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
@@ -425,7 +425,7 @@ async function history(){
   o.querySelector('button').onclick=()=>o.remove();
   const m=o.querySelector('#edhm'),L=o.querySelector('#edhl');
   try{
-    const r=await fetch('https://api.github.com/repos/'+REPO+'/commits?sha='+BR+'&path=studio-a/data&per_page=100&t='+Date.now(),{headers:hdr(),cache:'no-store'});
+    const r=await fetch('https://api.github.com/repos/'+REPO+'/commits?sha='+BR+'&path=data&per_page=100&t='+Date.now(),{headers:hdr(),cache:'no-store'});
     if(!r.ok)throw new Error(r.status);const cs=await r.json();
     const G=[];cs.forEach(c=>{const msg=c.commit.message.split('\n')[0],mm=msg.match(/\[([^\]]+)\]\s*$/),who=mm?mm[1]:c.commit.author.name,
       edit=/^(Uređivanje|Vraćeno)/.test(msg),t=new Date(c.commit.author.date).getTime(),g=G[G.length-1];
